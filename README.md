@@ -36,6 +36,25 @@ val {step, i=iMax} = Epidemic.peakInfection traj
 val hit = Epidemic.herdImmunityThreshold 3.0  (* 0.667 *)
 ```
 
+## Example
+
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+runs a single RK4 step and a 60-day trajectory for both the SIR and SEIR
+models, plus R0, herd immunity threshold, and peak-infection lookup (output
+is byte-identical under MLton and Poly/ML):
+
+```
+Epidemic demo
+R0                       = 3.0000
+herd immunity threshold  = 0.6667
+stepSIR once             = s 0.9867, i 0.0122, r 0.0011
+SIR trajectory length    = 61
+peak infection           = step 27, i 0.3036
+final SIR state          = s 0.0683, i 0.0405, r 0.8912
+stepSEIR once            = s 0.9872, e 0.0026, i 0.0093, r 0.0010
+SEIR trajectory length   = 61
+```
+
 ## Scope and limitations
 
 - Uses frequency-dependent (standard incidence) transmission: force of infection = β·S·I/N.
