@@ -1,5 +1,7 @@
 # sml-epidemic
 
+[![CI](https://github.com/sjqtentacles/sml-epidemic/actions/workflows/ci.yml/badge.svg)](https://github.com/sjqtentacles/sml-epidemic/actions/workflows/ci.yml)
+
 Zero-dependency Standard ML library for compartmental epidemic modelling (SIR/SEIR) with RK4 integration.
 
 ## API
