@@ -32,6 +32,7 @@ struct
 
   fun runSIR {beta, gamma, dt, steps, init} =
     let
+      val () = if steps < 0 then raise Domain else ()
       val step = stepSIR {beta=beta, gamma=gamma, dt=dt}
       fun go 0 st acc = List.rev (st :: acc)
         | go n st acc = go (n-1) (step st) (st :: acc)
@@ -65,6 +66,7 @@ struct
 
   fun runSEIR {beta, gamma, sigma, dt, steps, init} =
     let
+      val () = if steps < 0 then raise Domain else ()
       val step = stepSEIR {beta=beta, gamma=gamma, sigma=sigma, dt=dt}
       fun go 0 st acc = List.rev (st :: acc)
         | go n st acc = go (n-1) (step st) (st :: acc)
@@ -72,7 +74,8 @@ struct
 
   fun r0 {beta, gamma} = beta / gamma
 
-  fun herdImmunityThreshold r0v = 1.0 - 1.0 / r0v
+  fun herdImmunityThreshold r0v =
+    if r0v <= 1.0 then 0.0 else 1.0 - 1.0 / r0v
 
   fun peakInfection traj =
     let
